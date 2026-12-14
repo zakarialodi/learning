@@ -1,10 +1,10 @@
 name: build-test-deploy
 on: push
-jobs:
+jobs: 
   build:
     runs-on: ubuntu-latest
-    steps:
-      - name: check out repo
+    steps: 
+      - name: checkout repo
         uses: actions/checkout@v4
       - name: use node.js
         uses: actions/setup-node@v4
@@ -16,10 +16,15 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-latest
-    steps:
-      - name: check out repo
+    steps: 
+      - name: checkout repo
         uses: actions/checkout@v4
       - name: use node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+      - run: npm install
+      - run: npm test
 
   deploy:
     needs: test
@@ -55,8 +60,3 @@ jobs:
         with: 
           path: './out'
       - name: deploy
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20.x'
-      - run: npm install
-      - run: npm test
